@@ -1,0 +1,306 @@
+<Page
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  mc:Ignorable="d"
+  d:DesignWidth="1024"
+  d:DesignHeight="1024"
+  Width="1024"
+  Height="1024">
+  <Page.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="GlobalResources.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+      
+      <DataTemplate x:Key="PlayerEntryTemplate">
+        <Button Command="{Binding Path=events.selectPlayerEvent}" Background="Transparent" BorderThickness="0">
+          <Grid Margin="5,3">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="60*"/>
+              <ColumnDefinition Width="440*"/>
+            </Grid.ColumnDefinitions>
+            
+            <Border Grid.Column="0" CornerRadius="8" Background="#FF396DAA" 
+                    Width="50" Height="50" BorderThickness="2" BorderBrush="#FF11124B">
+              <TextBlock Text="{Binding Path=index}" 
+                         FontSize="28" 
+                         Foreground="White"
+                         HorizontalAlignment="Center" 
+                         VerticalAlignment="Center"/>
+            </Border>
+            
+            <Border Grid.Column="1" CornerRadius="10" Margin="10,0,0,0" BorderThickness="2" BorderBrush="#FF11124B">
+              <Border.Style>
+                <Style TargetType="Border">
+                  <Setter Property="Background" Value="#FFCFE3F0"/>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=isSelected}" Value="True">
+                      <Setter Property="Background" Value="#FF7BF746"/>
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Border.Style>
+              <TextBlock Text="{Binding Path=name}" 
+                         FontSize="26" 
+                         Foreground="#FF2D3052"
+                         Margin="15,10" 
+                         VerticalAlignment="Center"
+                         TextWrapping="Wrap"/>
+            </Border>
+          </Grid>
+        </Button>
+      </DataTemplate>
+      
+      <Style x:Key="PlayerListItemStyle" TargetType="ListBoxItem">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="ListBoxItem">
+              <Border Background="{TemplateBinding Background}" 
+                      Padding="{TemplateBinding Padding}">
+                <ContentPresenter/>
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </Page.Resources>
+  
+  <Viewbox>
+    <Grid Width="1150" Height="840">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="80*"/>
+        <RowDefinition Height="760*"/>
+      </Grid.RowDefinitions>
+      
+      <Rectangle Grid.RowSpan="2" RadiusX="10" RadiusY="10" Fill="#FF396DAA"/>
+      <Path Data="M10,0 1140,0C1145.523,0 1150,4.47715 1150,10L1150,80 0,80 0,10C9.53674e-07,4.47715 4.47715,0 10,0z" 
+            Stretch="Fill" Fill="#FF173762" Height="80" Width="1150"/>
+      <TextBlock Text="PLAYER LIST" FontFamily="Fonts/#Anton" FontSize="45" Margin="30,14"/>
+      <Border BorderThickness="8" Grid.RowSpan="2" CornerRadius="6" BorderBrush="#FF11124B"/>
+      
+      <Grid Grid.Row="1" Width="1020" Height="620">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="572*"/>
+          <ColumnDefinition Width="448*"/>
+        </Grid.ColumnDefinitions>
+        
+        <Rectangle RadiusX="30" RadiusY="30" Margin="0,0,0,-8" Grid.ColumnSpan="2" Fill="#FF11124B"/>
+        <Rectangle Fill="#FFCFE3F0" RadiusX="30" RadiusY="30" Grid.ColumnSpan="2"/>
+        
+        <Grid Grid.Column="0" Margin="25,60,0,0">
+          <ListBox ItemsSource="{Binding Path=players}" 
+                   ItemTemplate="{DynamicResource PlayerEntryTemplate}"
+                   ItemContainerStyle="{DynamicResource PlayerListItemStyle}"
+                   Background="Transparent"
+                   BorderThickness="0"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+        </Grid>
+        
+        <Grid Grid.Column="1" Margin="0,20,0,0">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="60*"/>
+            <RowDefinition Height="560*"/>
+          </Grid.RowDefinitions>
+          
+          <Grid Grid.Row="0" Margin="24,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="1*"/>
+              <ColumnDefinition Width="1*"/>
+              <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            
+            <Button Grid.Column="0" Content="VOICE" Command="{Binding Path=events.selectVoiceTabEvent}" 
+                    Height="50" Margin="0,0,3,0" FontFamily="Optimistic App" FontSize="20" FontWeight="DemiBold">
+              <Button.Style>
+                <Style TargetType="Button">
+                  <Setter Property="Background" Value="#FF7781A0"/>
+                  <Setter Property="Foreground" Value="#FFCFE3F0"/>
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8,8,0,0" BorderThickness="2" BorderBrush="#FF11124B">
+                          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=isVoiceTabSelected}" Value="True">
+                      <Setter Property="Background" Value="#FFAEC0CC"/>
+                      <Setter Property="Foreground" Value="#FF2D3052"/>
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Button.Style>
+            </Button>
+            
+            <Button Grid.Column="1" Content="TELEPORT" Command="{Binding Path=events.selectTeleportTabEvent}" 
+                    Height="50" Margin="3,0" FontFamily="Optimistic App" FontSize="20" FontWeight="DemiBold">
+              <Button.Style>
+                <Style TargetType="Button">
+                  <Setter Property="Background" Value="#FF7781A0"/>
+                  <Setter Property="Foreground" Value="#FFCFE3F0"/>
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8,8,0,0" BorderThickness="2" BorderBrush="#FF11124B">
+                          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=isTeleportTabSelected}" Value="True">
+                      <Setter Property="Background" Value="#FFAEC0CC"/>
+                      <Setter Property="Foreground" Value="#FF2D3052"/>
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Button.Style>
+            </Button>
+            
+            <Button Grid.Column="2" Content="SCALE" Command="{Binding Path=events.selectScaleTabEvent}" 
+                    Height="50" Margin="3,0,0,0" FontFamily="Optimistic App" FontSize="20" FontWeight="DemiBold">
+              <Button.Style>
+                <Style TargetType="Button">
+                  <Setter Property="Background" Value="#FF7781A0"/>
+                  <Setter Property="Foreground" Value="#FFCFE3F0"/>
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8,8,0,0" BorderThickness="2" BorderBrush="#FF11124B">
+                          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=isScaleTabSelected}" Value="True">
+                      <Setter Property="Background" Value="#FFAEC0CC"/>
+                      <Setter Property="Foreground" Value="#FF2D3052"/>
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Button.Style>
+            </Button>
+          </Grid>
+          
+          <Grid Grid.Row="1">
+            <StackPanel x:Name="VoiceControlsPanel" Margin="24,20" VerticalAlignment="Top">
+              <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                  <Setter Property="Visibility" Value="Collapsed"/>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=isVoiceTabSelected}" Value="True">
+                      <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </StackPanel.Style>
+              
+              <TextBlock Text="Voice Controls" FontSize="28" 
+                         Foreground="#FF2D3052" Margin="0,0,0,15" FontFamily="Optimistic App" FontWeight="DemiBold"/>
+              
+              <Button Content="MUTE" Tag="Red" Style="{StaticResource Dynamic_btn}" 
+                      Margin="0,5" Height="50" Command="{Binding Path=events.setMuteEvent}"/>
+              
+              <Button Content="WHISPER" Tag="Blue" Style="{StaticResource Dynamic_btn}" 
+                      Margin="0,5" Height="50" Command="{Binding Path=events.setWhisperEvent}"/>
+              
+              <Button Content="NEARBY" Tag="Blue" Style="{StaticResource Dynamic_btn}" 
+                      Margin="0,5" Height="50" Command="{Binding Path=events.setNearbyEvent}"/>
+              
+              <Button Content="DEFAULT" Tag="Blue" Style="{StaticResource Dynamic_btn}" 
+                      Margin="0,5" Height="50" Command="{Binding Path=events.setDefaultEvent}"/>
+              
+              <Button Content="EXTENDED" Tag="Blue" Style="{StaticResource Dynamic_btn}" 
+                      Margin="0,5" Height="50" Command="{Binding Path=events.setExtendedEvent}"/>
+              
+              <Button Content="GLOBAL" Tag="Blue" Style="{StaticResource Dynamic_btn}" 
+                      Margin="0,5" Height="50" Command="{Binding Path=events.setGlobalEvent}"/>
+            </StackPanel>
+            
+            <StackPanel x:Name="TeleportPanel" Margin="24,20" VerticalAlignment="Top">
+              <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                  <Setter Property="Visibility" Value="Collapsed"/>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=isTeleportTabSelected}" Value="True">
+                      <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </StackPanel.Style>
+              
+              <TextBlock Text="Teleport Options" FontSize="28" 
+                         Foreground="#FF2D3052" Margin="0,0,0,15" FontFamily="Optimistic App" FontWeight="DemiBold"/>
+              
+              <Button Content="SPAWN 1" Tag="Green" Style="{StaticResource Dynamic_btn}" 
+                      Margin="0,5" Height="50" Command="{Binding Path=events.teleportSpawn1Event}"/>
+              
+              <Button Content="SPAWN 2" Tag="Green" Style="{StaticResource Dynamic_btn}" 
+                      Margin="0,5" Height="50" Command="{Binding Path=events.teleportSpawn2Event}"/>
+              
+              <Button Content="SPAWN 3" Tag="Green" Style="{StaticResource Dynamic_btn}" 
+                      Margin="0,5" Height="50" Command="{Binding Path=events.teleportSpawn3Event}"/>
+              
+              <Button Content="RANDOM (50m)" Tag="Purple" Style="{StaticResource Dynamic_btn}" 
+                      Margin="0,5" Height="50" Command="{Binding Path=events.teleportRandomEvent}"/>
+            </StackPanel>
+            
+            <StackPanel x:Name="ScalePanel" Margin="24,20" VerticalAlignment="Top">
+              <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                  <Setter Property="Visibility" Value="Collapsed"/>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Path=isScaleTabSelected}" Value="True">
+                      <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </StackPanel.Style>
+              
+              <TextBlock Text="Avatar Scale" FontSize="28" 
+                         Foreground="#FF2D3052" Margin="0,0,0,15" FontFamily="Optimistic App" FontWeight="DemiBold"/>
+              
+              <TextBlock Text="Adjust selected player size" FontSize="18" 
+                         Foreground="#FF84A4B9" Margin="0,0,0,20" FontFamily="Optimistic App" TextWrapping="Wrap"/>
+              
+              <Grid Margin="0,20,0,0">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <Button Grid.Row="0" Content="INCREASE SIZE +" Tag="Green" Style="{StaticResource Dynamic_btn}" 
+                        Margin="0,5" Height="60" Command="{Binding Path=events.increaseScaleEvent}" FontSize="24"/>
+                
+                <Button Grid.Row="1" Content="DECREASE SIZE -" Tag="Blue" Style="{StaticResource Dynamic_btn}" 
+                        Margin="0,5" Height="60" Command="{Binding Path=events.decreaseScaleEvent}" FontSize="24"/>
+                
+                <Button Grid.Row="2" Content="RESET TO NORMAL" Tag="Purple" Style="{StaticResource Dynamic_btn}" 
+                        Margin="0,5" Height="50" Command="{Binding Path=events.resetScaleEvent}"/>
+              </Grid>
+              
+              <TextBlock Text="Range: 0.05x - 50x" FontSize="16" 
+                         Foreground="#FF84A4B9" Margin="0,30,0,0" FontFamily="Optimistic App" HorizontalAlignment="Center"/>
+              
+              <TextBlock Text="Each press adjusts by 0.1" FontSize="14" 
+                         Foreground="#FF84A4B9" Margin="0,5,0,0" FontFamily="Optimistic App" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Grid>
+          
+          <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,20">
+            <TextBlock Text="Total: " FontFamily="Optimistic App" FontSize="20" Foreground="#FF84A4B9"/>
+            <TextBlock Text="{Binding Path=playerCount}" FontFamily="Optimistic App" FontSize="20" 
+                       Foreground="#FF2D3052" FontWeight="DemiBold"/>
+          </StackPanel>
+        </Grid>
+      </Grid>
+    </Grid>
+  </Viewbox>
+</Page>
